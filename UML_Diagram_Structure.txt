@@ -1,0 +1,97 @@
+# UML DIAGRAM STRUCTURE FOR FUNCTION-BASED LIBRARY SYSTEM
+# This file shows the structure that should be hand-drawn for the UML diagram
+
+## REQUIRED HAND-DRAWN ELEMENTS:
+
+### 1. DATA STRUCTURES (Top of diagram)
+```
+┌─────────────────┐
+│   books: dict   │
+│   members: list │
+│   GENRES: tuple │
+└─────────────────┘
+```
+
+### 2. CREATE FUNCTIONS (Left side)
+```
+┌─────────────────┐
+│   add_book()    │
+│   add_member()  │
+└─────────────────┘
+```
+
+### 3. READ FUNCTIONS (Center-left)
+```
+┌─────────────────┐
+│  search_books() │
+│get_system_status│
+└─────────────────┘
+```
+
+### 4. UPDATE FUNCTIONS (Center-right)
+```
+┌─────────────────┐
+│  update_book()  │
+│ update_member() │
+└─────────────────┘
+```
+
+### 5. DELETE FUNCTIONS (Right side)
+```
+┌─────────────────┐
+│  delete_book()  │
+│ delete_member() │
+└─────────────────┘
+```
+
+### 6. BORROW/RETURN FUNCTIONS (Bottom)
+```
+┌─────────────────┐
+│  borrow_book()  │
+│  return_book()  │
+└─────────────────┘
+```
+
+## RELATIONSHIPS TO DRAW:
+
+### Data Flow Arrows:
+- books dict ← add_book()
+- books dict ← update_book()
+- books dict ← delete_book()
+- books dict ← borrow_book()
+- books dict ← return_book()
+- books dict → search_books()
+- books dict → get_system_status()
+
+- members list ← add_member()
+- members list ← update_member()
+- members list ← delete_member()
+- members list ← borrow_book()
+- members list ← return_book()
+- members list → get_system_status()
+
+- GENRES tuple → add_book()
+- GENRES tuple → update_book()
+
+### Function Dependencies:
+- borrow_book() → books dict + members list
+- return_book() → books dict + members list
+- delete_book() → books dict (check borrowed_copies)
+- delete_member() → members list (check borrowed_books)
+
+## HAND-DRAWING INSTRUCTIONS:
+
+1. Use a large sheet of paper (A4 or larger)
+2. Draw rectangles for each data structure and function
+3. Use arrows to show data flow and dependencies
+4. Label all relationships clearly
+5. Use different line styles:
+   - Solid arrows for data access
+   - Dashed arrows for validation dependencies
+   - Thick arrows for primary data flow
+
+## SCANNING REQUIREMENTS:
+- Scan at 300 DPI minimum
+- Ensure clear contrast
+- Save as UML.pdf or UML.png
+- Include all elements listed above
